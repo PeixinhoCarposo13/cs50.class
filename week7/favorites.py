@@ -17,5 +17,5 @@ with open("favorites.csv", "r") as file:
             counts[favorite] = 0
         counts[favorite] += 1
         
-for favorite in counts:
+for favorite in sorted(counts, key=counts.get, reverse=True):
     print(favorite, counts[favorite])
