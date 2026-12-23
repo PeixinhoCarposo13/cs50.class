@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
@@ -6,3 +6,7 @@ app = Flask(__name__)
 
 def index():
     return render_template('index.html')
+
+@app.route("/greet", methods=["GET"])
+def greet():
+    return render_template("greet.html", name=request.args.get("name", "world"))
